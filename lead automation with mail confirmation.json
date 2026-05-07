@@ -1,0 +1,347 @@
+{
+  "name": "lead automation with mail confirmation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -688,
+        -192
+      ],
+      "id": "67a111f6-4afa-4d2f-9ef4-071af6b46a20",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "formTitle": "Enquiry Form",
+        "formDescription": "apply for free dental checkup",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "contact",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "treatement type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "root canal"
+                  },
+                  {
+                    "option": "free dental checkup"
+                  },
+                  {
+                    "option": "mouth cleaning "
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -688,
+        0
+      ],
+      "id": "311a8fe2-8d65-49f8-ae86-0ed5fde4114d",
+      "name": "On form submission",
+      "webhookId": "b4aecf07-25a3-4b51-a38f-f3da03e93672"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "2e691b69-4217-4536-b6cf-b27971edb4ea",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -688,
+        176
+      ],
+      "id": "6e4fb368-5f10-454e-93f9-7f853a56c759",
+      "name": "Webhook",
+      "webhookId": "2e691b69-4217-4536-b6cf-b27971edb4ea"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e264725b-ad47-4434-8ccf-4f9181917dda",
+              "name": "name",
+              "value": "={{ $json.Name||$json.body.name }}",
+              "type": "string"
+            },
+            {
+              "id": "0d98e1cd-eef1-447e-bff9-46b898a77468",
+              "name": "email",
+              "value": "={{ $json.Email ||$json.body.email}}",
+              "type": "string"
+            },
+            {
+              "id": "313fc970-2626-47b1-8594-6948cefc5539",
+              "name": "contact",
+              "value": "={{ $json.contact ||$json.body.phone }}",
+              "type": "number"
+            },
+            {
+              "id": "a299c87a-c114-4e16-8680-414f8ff08bdf",
+              "name": "treatment",
+              "value": "={{ $json['treatement type'] ||$json.body.treatment}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -480,
+        0
+      ],
+      "id": "695091df-7f07-4bfe-9f36-3d621d9ddc38",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1HvJg9dV27b32XlG244Kr6NvbsXijvz5K_v5elzlYhYs",
+          "mode": "list",
+          "cachedResultName": "dental leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HvJg9dV27b32XlG244Kr6NvbsXijvz5K_v5elzlYhYs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HvJg9dV27b32XlG244Kr6NvbsXijvz5K_v5elzlYhYs/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.name }}",
+            "Email": "={{ $json.email }}",
+            "Phone no": "={{ $json.phone }}",
+            "Treatment": "={{ $json.treatment }}",
+            "Status Check": "={{ $json.leadCheck }}",
+            "Date": "={{ $now.format('dd-MM-yy') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone no",
+              "displayName": "Phone no",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Treatment",
+              "displayName": "Treatment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status Check",
+              "displayName": "Status Check",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -64,
+        0
+      ],
+      "id": "37bd07c8-950f-42f9-8c55-25be760f5242",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0isIGuOcd9vaenCB",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = items[0].json;\n\nconst phone = (data.contact || \"\").toString().trim();\nconst email = (data.email || \"\").toString().trim();\nconst name = (data.name || \"\").toString().trim();\nconst treatment = (data.treatment || \"\").toString().trim();\n\nlet isValid = true;\n\n// Empty check\nif (!phone || !email || !name || !treatment) {\n  isValid = false;\n}\n\n// Phone\nif (!/^[6-9]\\d{9}$/.test(phone)) {\n  isValid = false;\n}\n\n// Email\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {\n  isValid = false;\n}\n\n// Name\nif (name.length < 3 || /\\d/.test(name)) {\n  isValid = false;\n}\n\n// Treatment\nif (treatment.length < 3) {\n  isValid = false;\n}\n\n// Spam check\nconst spamWords = [\"test\",\"abc\", \"xyz\",\"demo\",\"fake\",\"abc\"];\nconst combined = (name + email + treatment).toLowerCase();\n\nif (spamWords.some(word => combined.includes(word))) {\n  isValid = false;\n}\n\n// FINAL OUTPUT\nreturn [\n  {\n    json: {\n      leadCheck: isValid ? \"Genuine\" : \"Fake\",\n      name: name,\n      phone: phone,\n      email: email,\n      treatment: treatment\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -272,
+        0
+      ],
+      "id": "22a219bd-0e3f-4f52-a520-c2c5956cd8d9",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields').item.json.email }}",
+        "subject": "Your Appointment Request Received – Shivay Dental",
+        "emailType": "text",
+        "message": "=Dear {{ $('Edit Fields').item.json.name }},\n\nThank you for reaching out to Shivay Dental 🦷\n\nWe have successfully received your appointment request for {{ $('Edit Fields').item.json.treatment }}. Our team will review your details and get in touch with you shortly to confirm your appointment.\n\nHere are the details you submitted:\n\nName: {{ $('Edit Fields').item.json.name }}\nPhone: {{ $('Edit Fields').item.json.contact }}\nEmail: {{ $('Edit Fields').item.json.email }}\nTreatment: {{ $('Edit Fields').item.json.treatment }}\n\nIf you have any urgent concerns, feel free to reply to this email or contact us directly.\n\nWe look forward to helping you achieve a healthier and brighter smile 😊\n\nWarm regards,\nShivay Dental Team\nAdvanced Dental Care\n\n",
+        "options": {
+          "senderName": "=Shivay Dental"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        144,
+        16
+      ],
+      "id": "5fbd3d80-1973-4cbf-b04d-5b8e3dc3a8c1",
+      "name": "Send a message",
+      "webhookId": "c6970b3e-2640-4a58-ad1a-fa1d32ea38ef",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BWKPQBZjexrcRsnT",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "986f124d-0c80-4985-beff-34904e1a3ec3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f9e59cd9047fee50bdb4fcdc0591ebcfe7a4349f38bfd0366a539563b32899f5"
+  },
+  "id": "N2Pp3l63vELS7zEm",
+  "tags": []
+}
